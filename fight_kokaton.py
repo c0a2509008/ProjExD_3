@@ -164,7 +164,26 @@ class Score:
         self.img = self.fonto.render(f"Score: {self.score}", True, self.color)
 
         # 画面に描画
-        screen.blit(self.img, self.rct)      
+        screen.blit(self.img, self.rct)
+
+
+class Explosion:      
+    def __init__(self, bomb: "Bomb"):
+        # 元画像
+        img = pg.image.load("ex3/fig/explosion.gif")
+
+        # 画像を2種類用意（反転）
+        self.imgs = [
+            img,
+            pg.transform.flip(img, True, True)
+        ]
+
+        # 位置（爆弾の中心）
+        self.rct = self.imgs[0].get_rect()
+        self.rct.center = bomb.rct.center
+
+        # 表示時間
+        self.life = 20
 
 
 def main():
