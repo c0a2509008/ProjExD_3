@@ -185,6 +185,15 @@ class Explosion:
         # 表示時間
         self.life = 20
 
+    def update(self, screen: pg.Surface):
+        # lifeを減らす
+        self.life -= 1
+
+        # lifeが残っていれば描画
+        if self.life > 0:
+            img = self.imgs[self.life % 2]  # 交互に切り替え
+            screen.blit(img, self.rct)
+
 
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
