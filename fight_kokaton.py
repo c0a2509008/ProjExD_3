@@ -181,6 +181,9 @@ def main():
     beam = None  # ゲーム初期化時にはビームは存在しない
     clock = pg.time.Clock()
     tmr = 0
+
+    score = Score()  # スコアクラスのインスタンス生成
+
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT:
@@ -207,6 +210,8 @@ def main():
                     beam = None
                     bombs[i] = None
                     bird.change_img(6, screen)  # 練習3：こうかとん画像の切り替え
+                    score.score += 1  
+                    score.update(screen)  # スコアを更新して画面に描画
                     pg.display.update()
                     time.sleep(1)
 
