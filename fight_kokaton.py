@@ -148,6 +148,10 @@ def main():
     bird = Bird((300, 200))
     #bomb = Bomb((255, 0, 0), 10)
     bombs = [Bomb((255, 0, 0), 10) for i in range(NUM_OF_BOMBS)]
+    #for i in range(NUM_OF_BOMBS):
+    #   bomb = Bomb((255, 0, 0), 10)
+    #   bombs.append(bomb)
+
     beam = None  # ゲーム初期化時にはビームは存在しない
     clock = pg.time.Clock()
     tmr = 0
@@ -159,6 +163,7 @@ def main():
                 # スペースキー押下でBeamクラスのインスタンス生成
                 beam = Beam(bird)            
         screen.blit(bg_img, [0, 0])
+
         for bomb in bombs:
             if bird.rct.colliderect(bomb.rct) :
                 # ゲームオーバー時に，こうかとん画像を切り替え，1秒間表示させる
@@ -176,9 +181,7 @@ def main():
                     pg.display.update()
                     time.sleep(1)
 
-
         bombs = [bomb for bomb in bombs if bomb is not None]        
-
 
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
