@@ -157,7 +157,14 @@ class Score:
 
         # 表示位置（左下あたり）
         self.rct = self.img.get_rect()
-        self.rct.center = (100, HEIGHT - 50)        
+        self.rct.center = (100, HEIGHT - 50)
+        
+    def update(self, screen: pg.Surface):
+        # スコア表示文字を更新
+        self.img = self.fonto.render(f"Score: {self.score}", True, self.color)
+
+        # 画面に描画
+        screen.blit(self.img, self.rct)      
 
 
 def main():
