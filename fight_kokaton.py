@@ -141,6 +141,25 @@ class Bomb:
         screen.blit(self.img, self.rct)
 
 
+class Score:
+    def __init__(self):
+        # フォント設定（サイズ30）
+        self.fonto = pg.font.SysFont(None, 30)
+
+        # 色（青）
+        self.color = (0, 0, 255)
+
+        # スコア初期値
+        self.score = 0
+
+        # 最初の文字列Surface作成
+        self.img = self.fonto.render(f"Score: {self.score}", True, self.color)
+
+        # 表示位置（左下あたり）
+        self.rct = self.img.get_rect()
+        self.rct.center = (100, HEIGHT - 50)        
+
+
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))    
