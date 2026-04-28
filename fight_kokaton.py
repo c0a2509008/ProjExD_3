@@ -170,7 +170,7 @@ class Score:
 class Explosion:      
     def __init__(self, bomb: "Bomb"):
         # 元画像
-        img = pg.image.load("ex3/fig/explosion.gif")
+        img = pg.image.load("fig/explosion.gif")
 
         # 画像を2種類用意（反転）
         self.imgs = [
@@ -248,7 +248,6 @@ def main():
                     score.score += 1  
                     score.update(screen)
                     pg.display.update()
-                    time.sleep(1)
 
         beams = [b for b in beams if b is not None]
         bombs = [bomb for bomb in bombs if bomb is not None]
