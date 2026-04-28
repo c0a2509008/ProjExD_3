@@ -211,7 +211,7 @@ def main():
                     bombs[i] = None
                     bird.change_img(6, screen)  # 練習3：こうかとん画像の切り替え
                     score.score += 1  
-                    score.update(screen)  # スコアを更新して画面に描画
+                    score.update(screen)
                     pg.display.update()
                     time.sleep(1)
 
@@ -223,6 +223,7 @@ def main():
             beam.update(screen)   
         for bomb in bombs:
             bomb.update(screen)
+        score.update(screen)  # スコアを更新して画面に描画
         pg.display.update()
         tmr += 1
         clock.tick(50)
