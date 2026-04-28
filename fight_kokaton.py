@@ -210,6 +210,8 @@ def main():
     clock = pg.time.Clock()
     tmr = 0
 
+    explosions = []  # 爆発エフェクトのリスト
+
     score = Score()  # スコアクラスのインスタンス生成
 
     while True:
@@ -239,6 +241,9 @@ def main():
                 if beam is not None and beam.rct.colliderect(bomb.rct):
                     beams[j] = None
                     bombs[i] = None
+
+                    explosions.append(Explosion(bomb))  # 爆発エフェクトを追加
+
                     bird.change_img(6, screen)  # 練習3：こうかとん画像の切り替え
                     score.score += 1  
                     score.update(screen)
@@ -254,6 +259,9 @@ def main():
         bird.update(key_lst, screen)  
         for bomb in bombs:
             bomb.update(screen)
+        for exp in explosions:
+            exp.update(screen)
+        explosions = [e for e in explosions if e.life > 0]
         score.update(screen)  # スコアを更新して画面に描画
         pg.display.update()
         tmr += 1
