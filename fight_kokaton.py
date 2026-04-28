@@ -167,7 +167,12 @@ class Score:
         screen.blit(self.img, self.rct)
 
 
-class Explosion:      
+class Explosion: 
+    """
+    爆発エフェクトを管理するクラス
+    ・爆弾の位置で表示
+    ・一定時間だけ表示される
+    """     
     def __init__(self, bomb: "Bomb"):
         # 元画像
         img = pg.image.load("fig/explosion.gif")
